@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Shop</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #0b5ed7;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .cart {
+            color: yellow;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            background-color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: scale(1.03);
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product button {
+            background-color: #0b5ed7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .product button:hover {
+            background-color: #084298;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin: 10px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Sports Shop</h1>
+        <p>All Sports Equipment at One Place</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Contact</a>
+        <span class="cart">🛒 Cart: <span id="cart-count">0</span></span>
+    </nav>
+
+    <div id="message"></div>
+
+    <section class="products">
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Cricket Bat">
+            <h3>Cricket Bat</h3>
+            <p>₹2500</p>
+            <button onclick="addToCart('Cricket Bat')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Football">
+            <h3>Football</h3>
+            <p>₹1200</p>
+            <button onclick="addToCart('Football')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Tennis Racket">
+            <h3>Tennis Racket</h3>
+            <p>₹1800</p>
+            <button onclick="addToCart('Tennis Racket')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Basketball">
+            <h3>Basketball</h3>
+            <p>₹1400</p>
+            <button onclick="addToCart('Basketball')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Badminton Kit">
+            <h3>Badminton Kit</h3>
+            <p>₹1600</p>
+            <button onclick="addToCart('Badminton Kit')">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="Gym Gloves">
+            <h3>Gym Gloves</h3>
+            <p>₹700</p>
+            <button onclick="addToCart('Gym Gloves')">Buy Now</button>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Sports Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+
+            document.getElementById("cart-count").textContent = cartCount;
+
+            const message = document.getElementById("message");
+            message.textContent = `${productName} added to cart!`;
+
+            setTimeout(() => {
+                message.textContent = "";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
